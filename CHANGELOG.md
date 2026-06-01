@@ -5,12 +5,16 @@ All notable changes to SIN-Browser-Tools.
 ## [Unreleased]
 
 ### Added
+- **Frame interaction tools** (Issue #12):
+  - `browser_click_in_frame` — click shadow-DOM elements in frames via Playwright locators
+  - `browser_type_in_frame` — type into fields in frames, also with shadow-DOM support
+- **Shadow-DOM walker improvements**: each item now includes `index` field (matches `browser_click_in_frame`'s index addressing)
 - **Frame tools** (Issue #11, #15):
   - `browser_list_frames` — list all frames on page
   - `browser_eval_in_frame` — run JS in specific frame by name/URL
   - `browser_snapshot_in_frame` — walk frame DOM with shadow-piercing
   - `browser_scan_frames` — scan ALL frames for text/regex (unnamed iframe support)
-- **Smoke test suite** — 51 end-to-end tests covering all tools
+- **Smoke test suite** — 59 end-to-end tests covering all tools (8 new frame interaction tests)
 - `set_active_page` validation (Issue #14) — clear errors instead of cryptic crashes
 - Hints in `browser_snapshot` pointing to frame tools when content is missing
 
@@ -43,10 +47,10 @@ All notable changes to SIN-Browser-Tools.
 - Test command: `python test_all_tools.py` -> `python -m pytest`
 
 ### Documentation
-- Tool count: 46 -> 52
+- Tool count: 46 -> 54
 - Added `frames.md`, `network_intercept.md`, `smart_tools.md`
 - COOKBOOK: Recipes 9-10 for unnamed iframes and shadow DOM
-- API.md: Full reference for all 52 tools
+- API.md: Full reference for all 54 tools
 
 ## [1.0.0] - 2026-05-15
 

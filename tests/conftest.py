@@ -29,7 +29,11 @@ MAIL_FRAME_HTML = """<!doctype html><html><body>
 <script>
 customElements.define('list-mail-item', class extends HTMLElement {
   constructor(){ super(); const r=this.attachShadow({mode:'open'});
-    r.innerHTML = '<div class="subject">'+this.getAttribute('subject')+'</div>'; }
+    const s=this.getAttribute('subject');
+    r.innerHTML = '<div class="subject">'+s+'</div>';
+    // Record clicks so the Issue #12 frame-click tests can assert the right row
+    // (a shadow-DOM custom element) actually received a trusted click.
+    this.addEventListener('click', function(){ document.title = 'clicked:'+s; }); }
 });
 customElements.define('mail-list-container', class extends HTMLElement {
   constructor(){ super(); const r=this.attachShadow({mode:'open'});
